@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Program Juara Kelas</title>
+</head>
+<body>
+ <script>
+	let jumlahTrans = prompt("Masukan Jumlah Transaksi");
+	let dataTrans = [];
+	
+	let totaltrans = 0;
+	let totaldiskon = 0;
+	let totalpendapatan = 0;
+	
+	for (let i=1; i<=jumlahTrans; i++){
+	let jenisbaju = prompt(" Jenis Baju : ");				
+	let hargasatuan = parseInt(prompt("Harga Satuan"));
+	let jumlahbaju = parseInt(prompt("Jumlah Baju : "));
+	let sesi = prompt("sesi Pagi/Siang/Malam : ");
+				
+	let totalharga = hargasatuan * jumlahbaju;
+	let diskon = 0;
+
+    // === DISKON PER SESI ===//
+	if (sesi === "pagi"){
+		if (jumlahbaju <= 10) {
+			diskon = 0;
+			} else if (jumlahbaju >= 11 && jumlahbaju <= 20){
+			diskon = 
+			(10 * hargasatuan * 0.05) + ((jumlahbaju - 10) * hargasatuan * 0.10)
+			} else {
+			diskon = (10 * hargasatuan * 0.07) + ((jumlahbaju - 10) * hargasatuan * 0.15) +
+					  ((jumlahbaju - 20) * hargasatuan * 0.25)
+			}
+			}
+	else if (sesi === "malam"){
+		if (jumlahbaju <= 10){
+		diskon = (totalharga * 0.05)
+		}else if (jumlahbaju >= 11 && jumlahbaju <=20){
+		diskon = (10 * hargasatuan * 0.10) + ((jumlahbaju - 10) * hargasatuan * 0.18)
+		}else {
+		diskon = (10 * hargasatuan *0.15) + (10 * hargasatuan * 0.25) +
+				  ((jumlahbaju - 20) * hargasatuan * 0.35)
+		}
+		}
+	else {
+	// sesi siang / non member//
+		diskon = 0;
+		}
+		
+	let totalbayar = totalharga - diskon;
+	//rekap//
+	totaltrans++;
+	totaldiskon += diskon;
+	totalpendapatan += totalbayar;
+	
+	dataTrans.push({
+		JenisBaju: jenisbaju,
+		HargaSatuan: hargasatuan,
+		JumlahBaju: jumlahbaju,
+		Sesi: sesi,
+		TotalHarga: totalharga,
+		Diskon: diskon,
+		TotalBayar: totalbayar,
+		});
+	}
+	
+	
+	//=== OUTPUT TRANSAKSI ===//
+	for (let i = 0; i < dataTrans.length; i++){
+		let s = dataTrans[i];
+	console.log(`\n=== Transaksi ke-${i + 1} ===`);
+	console.log(`Jenis Baju : ${s.JenisBaju}`);
+	console.log(`Harga Satuan : ${s.HargaSatuan}`);
+	console.log(`Jumlah Baju Dibeli : ${s.JumlahBaju}`);
+	console.log(`Sesi Pembelian : ${s.Sesi}`);
+	console.log(`Total Harga : Rp.${s.TotalHarga}`);
+	console.log(`Diskon : Rp.${s.Diskon}`);
+	console.log(`Total Bayar : Rp.${s.TotalBayar}`);
+	}
+	
+	// === Rekap === //
+	let rata = totalpendapatan / totaltrans;
+	
+	console.log("\n === REKAP AKHIR PENJUALAN ===");
+	console.log(` Total Transaksi : ${totaltrans}`);
+	console.log(` Total Diskon : Rp.${totaldiskon}`);
+	console.log(` Total Pendapatan : Rp.${totalpendapatan}`);
+	console.log(` Rata - rata Pendapatan : Rp.${rata}`);
+
+ </script>
+ </body>
+ </html>
